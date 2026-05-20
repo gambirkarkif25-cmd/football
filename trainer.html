@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Football Trainer Sathi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="trainer.css" />
+  </head>
+  <body>
+    <!-- AUTH SCREEN -->
+    <div id="authScreen">
+      <div class="auth-container">
+        <div class="auth-card">
+          <h1>⚽ Football Trainer Sathi</h1>
+
+          <h2 id="authTitle">Login</h2>
+
+          <!-- SIGNUP NAME -->
+          <input
+            type="text"
+            id="signupName"
+            placeholder="Full Name"
+            style="display: none"
+          />
+
+          <!-- EMAIL -->
+          <input type="email" id="authEmail" placeholder="Email Address" />
+
+          <!-- PASSWORD -->
+          <input type="password" id="authPassword" placeholder="Password" />
+
+          <!-- BUTTON -->
+          <button onclick="handleAuth()" id="authBtn">Login</button>
+
+          <!-- SWITCH -->
+          <p class="switch-text">
+            <span id="switchLabel">Don't have an account?</span>
+
+            <button onclick="toggleAuthMode()" class="switch-btn">
+              Sign Up
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGOUT BUTTON -->
+    <button class="logout-btn" onclick="logoutUser()">
+      <i class="fas fa-sign-out-alt"></i>
+      Logout
+    </button>
+
+    <button class="mobile-menu" id="mobileMenu" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div id="app">
+      <!-- SIDEBAR -->
+      <aside id="sidebar">
+        <div class="logo">
+          <div class="logo-icon">⚽</div>
+          <div class="logo-text">Football<span>Trainer Sathi</span></div>
+        </div>
+        <nav>
+          <div class="nav-item active" onclick="navigate('dashboard', this)">
+            <i class="fas fa-th-large"></i>
+            <span class="nav-label">Dashboard</span>
+          </div>
+          <div class="nav-item" onclick="navigate('planner', this)">
+            <i class="fas fa-calendar-week"></i>
+            <span class="nav-label">Training Plan</span>
+          </div>
+          <div class="nav-item" onclick="navigate('training', this)">
+            <i class="fas fa-stopwatch"></i>
+            <span class="nav-label">Training Mode</span>
+            <span class="nav-badge">GO</span>
+          </div>
+          <div class="nav-item" onclick="navigate('progress', this)">
+            <i class="fas fa-chart-line"></i>
+            <span class="nav-label">Progress</span>
+          </div>
+          <div class="nav-item" onclick="navigate('profile', this)">
+            <i class="fas fa-user-circle"></i>
+            <span class="nav-label">Profile</span>
+          </div>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-display">
+            <div class="streak-fire" id="sidebarFire">🔥</div>
+            <div class="streak-info">
+              <div class="streak-count" id="sidebarStreak">0</div>
+              <div class="streak-label">Day Streak</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main id="main">
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-header">
+            <div>
+              <div class="page-title" id="welcomeTitle">
+                Welcome back, Player ⚽
+              </div>
+              <div class="page-subtitle" id="dateSubtitle"></div>
+            </div>
+            <div class="header-right">
+              <div
+                class="streak-display"
+                style="
+                  padding: 8px 14px;
+                  border-radius: var(--radius-sm);
+                  background: var(--card);
+                  border: 1px solid var(--border);
+                "
+              >
+                <span style="font-size: 18px">🔥</span>
+                <div
+                  style="
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-weight: 800;
+                    font-size: 16px;
+                    color: var(--amber);
+                  "
+                  id="headerStreak"
+                >
+                  0
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Welcome + XP -->
+          <div class="welcome-card">
+            <div class="welcome-name" id="welcomeName">
+              Let's get started, <span>Player</span>
+            </div>
+            <div class="welcome-meta" id="welcomeMeta">
+              Keep pushing. Every session counts.
+            </div>
+            <div class="xp-section">
+              <div class="xp-header">
+                <div class="level-badge">
+                  <i class="fas fa-star" style="font-size: 10px"></i> Level
+                  <span id="levelNum">1</span>
+                </div>
+                <div class="xp-label">
+                  <span id="xpCurrent">0</span> /
+                  <span id="xpNext">200</span> XP
+                </div>
+              </div>
+              <div class="xp-bar-bg">
+                <div class="xp-bar-fill" id="xpBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Training -->
+          <div class="today-training">
+            <div>
+              <div class="today-tag">⚡ Today's Session</div>
+              <div class="today-title" id="todayTrainingTitle">Rest Day</div>
+              <div class="today-meta" id="todayTrainingMeta">
+                Recovery is part of training
+              </div>
+            </div>
+            <button
+              class="btn btn-primary"
+              onclick="
+                navigate(
+                  'training',
+                  document.querySelector('.nav-item:nth-child(3)'),
+                )
+              "
+            >
+              <i class="fas fa-play"></i> Start
+            </button>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="section-label">Player Stats</div>
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <!-- Quick Planner Preview -->
+          <div class="section-label">This Week</div>
+          <div class="week-grid" id="dashWeekGrid"></div>
+        </section>
+
+        <!-- PLANNER -->
+        <section class="page" id="page-planner">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Training Plan</div>
+              <div class="page-subtitle">
+                Click any day to set your training type
+              </div>
+            </div>
+          </div>
+          <div
+            class="week-grid"
+            id="plannerWeekGrid"
+            style="
+              grid-template-columns: repeat(7, 1fr);
+              gap: 12px;
+              margin-bottom: 32px;
+            "
+          ></div>
+          <div class="section-label">Training Types</div>
+          <div class="two-col">
+            <div class="card-base">
+              <div class="chart-title">
+                <i class="fas fa-info-circle" style="color: var(--accent)"></i>
+                Session Guide
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="day-type type-rest">Rest</span>
+                  <span style="font-size: 13px; color: var(--text2)"
+                    >Recovery &amp; stretching only</span
+                  >
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="day-type type-cardio">Cardio</span>
+                  <span style="font-size: 13px; color: var(--text2)"
+                    >Running, stamina building</span
+                  >
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="day-type type-strength">Strength</span>
+                  <span style="font-size: 13px; color: var(--text2)"
+                    >Resistance &amp; power training</span
+                  >
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="day-type type-skills">Skills</span>
+                  <span style="font-size: 13px; color: var(--text2)"
+                    >Dribbling, passing, shooting</span
+                  >
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="day-type type-match">Match</span>
+                  <span style="font-size: 13px; color: var(--text2)"
+                    >Full game or scrimmage</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="card-base">
+              <div class="chart-title">
+                <i class="fas fa-clipboard-list" style="color: var(--blue)"></i>
+                Weekly Overview
+              </div>
+              <div
+                id="weekSummary"
+                style="display: flex; flex-direction: column; gap: 8px"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRAINING MODE -->
+        <section class="page" id="page-training">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Training Mode</div>
+              <div class="page-subtitle">Focus. Push. Complete.</div>
+            </div>
+          </div>
+
+          <div class="two-col" style="margin-bottom: 24px">
+            <div class="card-base">
+              <div class="chart-title">
+                <i class="fas fa-dumbbell" style="color: var(--accent)"></i>
+                Select Session
+              </div>
+              <div
+                style="display: flex; flex-direction: column; gap: 8px"
+                id="sessionTypeSelector"
+              >
+                <div
+                  class="modal-opt selected"
+                  data-type="skills"
+                  data-dur="10"
+                  onclick="selectSession(this)"
+                >
+                  ⚽ Skills Training
+                  <span
+                    style="
+                      margin-left: auto;
+                      color: var(--text2);
+                      font-size: 12px;
+                    "
+                    >10 min</span
+                  >
+                </div>
+                <div
+                  class="modal-opt"
+                  data-type="cardio"
+                  data-dur="15"
+                  onclick="selectSession(this)"
+                >
+                  🏃 Cardio Session
+                  <span
+                    style="
+                      margin-left: auto;
+                      color: var(--text2);
+                      font-size: 12px;
+                    "
+                    >15 min</span
+                  >
+                </div>
+                <div
+                  class="modal-opt"
+                  data-type="strength"
+                  data-dur="20"
+                  onclick="selectSession(this)"
+                >
+                  💪 Strength Training
+                  <span
+                    style="
+                      margin-left: auto;
+                      color: var(--text2);
+                      font-size: 12px;
+                    "
+                    >20 min</span
+                  >
+                </div>
+                <div
+                  class="modal-opt"
+                  data-type="match"
+                  data-dur="5"
+                  onclick="selectSession(this)"
+                >
+                  🥅 Match Drill
+                  <span
+                    style="
+                      margin-left: auto;
+                      color: var(--text2);
+                      font-size: 12px;
+                    "
+                    >5 min</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="card-base"
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 24px;
+              "
+            >
+              <div class="timer-ring" id="timerRing">
+                <svg width="200" height="200" viewBox="0 0 200 200">
+                  <circle class="timer-ring-bg" cx="100" cy="100" r="90" />
+                  <circle
+                    class="timer-ring-fill"
+                    id="timerCircle"
+                    cx="100"
+                    cy="100"
+                    r="90"
+                  />
+                </svg>
+                <div class="timer-center">
+                  <div class="timer-count" id="timerDisplay">10:00</div>
+                  <div class="timer-label" id="timerLabel">Ready</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 12px">
+                <button
+                  class="btn btn-primary btn-big"
+                  id="startBtn"
+                  onclick="startTraining()"
+                >
+                  <i class="fas fa-play"></i> Start Training
+                </button>
+                <button
+                  class="btn btn-ghost"
+                  id="resetBtn"
+                  onclick="resetTraining()"
+                  style="display: none"
+                >
+                  <i class="fas fa-redo"></i>
+                </button>
+              </div>
+              <div style="display: none; text-align: center" id="pauseBtn">
+                <button class="btn btn-ghost" onclick="togglePause()">
+                  <i class="fas fa-pause" id="pauseIcon"></i>
+                  <span id="pauseText">Pause</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="page" id="page-progress">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Progress</div>
+              <div class="page-subtitle">
+                Track your growth across all skills
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <div class="chart-title">
+              <i class="fas fa-chart-bar" style="color: var(--accent)"></i>
+              Weekly Activity
+            </div>
+            <div class="bar-chart" id="weeklyChart"></div>
+          </div>
+
+          <div class="section-label">All Stats</div>
+          <div class="progress-bars" id="progressBars"></div>
+
+          <div class="section-label">Weekly Summary</div>
+          <div class="two-col">
+            <div class="card-base">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  margin-bottom: 16px;
+                "
+              >
+                <div style="font-size: 13px; color: var(--text2)">
+                  Sessions This Week
+                </div>
+                <div class="streak-count" id="weekSessions">0</div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  margin-bottom: 16px;
+                "
+              >
+                <div style="font-size: 13px; color: var(--text2)">
+                  Total XP Earned
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-weight: 800;
+                    font-size: 18px;
+                    color: var(--accent);
+                  "
+                  id="totalXPdisp"
+                >
+                  0
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between">
+                <div style="font-size: 13px; color: var(--text2)">
+                  Highest Streak
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Syne&quot;, sans-serif;
+                    font-weight: 800;
+                    font-size: 18px;
+                    color: var(--amber);
+                  "
+                  id="highStreak"
+                >
+                  0
+                </div>
+              </div>
+            </div>
+            <div
+              class="card-base"
+              style="
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+              "
+            >
+              <div style="font-size: 48px" id="summaryEmoji">🌱</div>
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-weight: 800;
+                  font-size: 18px;
+                  text-align: center;
+                "
+                id="summaryTitle"
+              >
+                Keep Going!
+              </div>
+              <div
+                style="font-size: 13px; color: var(--text2); text-align: center"
+                id="summaryMsg"
+              >
+                Complete more sessions to unlock insights.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" id="page-profile">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Profile</div>
+              <div class="page-subtitle">Your football identity</div>
+            </div>
+          </div>
+          <div class="profile-hero">
+            <div class="avatar" id="profileAvatar">P</div>
+            <div class="profile-info">
+              <h2 id="profileName">Player</h2>
+              <p id="profilePos">Position: Not set</p>
+              <div class="profile-badges" id="profileBadges">
+                <span class="badge badge-green">
+                  <i class="fas fa-star"></i> Level 1
+                </span>
+                <span class="badge badge-blue">🔥 0 Streak</span>
+              </div>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="setting-card">
+              <div class="setting-label">Player Name</div>
+              <input
+                class="setting-input"
+                id="nameInput"
+                placeholder="Enter your name"
+                oninput="updateProfile()"
+              />
+            </div>
+            <div class="setting-card">
+              <div class="setting-label">Position</div>
+              <select
+                class="setting-input"
+                id="posInput"
+                onchange="updateProfile()"
+                style="cursor: pointer"
+              >
+                <option value="">Select position</option>
+                <option>Goalkeeper</option>
+                <option>Defender</option>
+                <option>Midfielder</option>
+                <option>Winger</option>
+                <option>Striker</option>
+              </select>
+            </div>
+            <div class="setting-card">
+              <div class="setting-label">Total Sessions</div>
+              <div class="setting-val" id="totalSess">0</div>
+            </div>
+            <div class="setting-card">
+              <div class="setting-label">Total XP</div>
+              <div
+                class="setting-val"
+                style="color: var(--accent)"
+                id="totalXPprofile"
+              >
+                0
+              </div>
+            </div>
+          </div>
+          <div
+            style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap"
+          >
+            <button
+              class="btn btn-ghost"
+              onclick="resetAll()"
+              style="color: var(--red); border-color: rgba(255, 75, 110, 0.3)"
+            >
+              <i class="fas fa-trash"></i> Reset All Progress
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- COACH CARD -->
+    <div class="coach-card" id="coachCard" style="display: none">
+      <div class="coach-avatar">AI</div>
+      <div class="coach-content">
+        <div class="coach-label">Smart Coach</div>
+        <div class="coach-msg" id="coachMsg">Welcome! Time to train.</div>
+      </div>
+      <div class="coach-close" onclick="hideCoach()">
+        <i class="fas fa-times"></i>
+      </div>
+    </div>
+
+    <!-- MODAL -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      style="display: none"
+      onclick="closeModal(event)"
+    >
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title" id="modalTitle">Choose Training Type</div>
+        <div class="modal-opts" id="modalOpts"></div>
+        <button
+          class="btn btn-ghost"
+          style="width: 100%; margin-top: 12px; justify-content: center"
+          onclick="closeModal()"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="modal-overlay" id="successOverlay" style="display: none">
+      <div class="modal" style="text-align: center">
+        <div class="success-anim">
+          <div class="success-icon">🏆</div>
+          <div class="success-title">Session Complete!</div>
+          <div class="success-sub" id="successSub">
+            Great work today. Keep the momentum!
+          </div>
+          <div class="xp-gained" id="xpGained">+50 XP</div>
+          <button
+            class="btn btn-primary"
+            style="margin-top: 20px; width: 100%; justify-content: center"
+            onclick="closeSuccess()"
+          >
+            <i class="fas fa-check"></i> Awesome!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="trainer.js"></script>
+  </body>
+</html>
